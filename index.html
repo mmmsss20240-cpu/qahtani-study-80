@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الطالب المساعدة | مدارس البيان الأهلية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #172554 0%, #1e293b 70%);
+    }
+
+    .school-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .profile-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 240px;
+    }
+
+    .profile-name {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #06101d;
+      background: var(--accent);
+    }
+
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    button.success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    button.danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .timer-display {
+      text-align: center;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .formula-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--card-2);
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- البطاقة التعريفية -->
+    <section class="card header-card">
+      <div>
+        <div class="school-badge">مدارس البيان الأهلية</div>
+        <h1>منصة الطالب المساعدة</h1>
+        <p class="muted">حاسبة النسبة، مؤقت بومودورو، المهام، بنك القوانين، وجدول القدرات</p>
+      </div>
+      <div class="profile-box">
+        <div class="profile-name">محمد بن مبارك بن محمد القحطاني</div>
+        <div class="muted">المرحلة: ثالث ثانوي • متابعة الأداء الدراسي</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- حاسبة النسبة الموزونة -->
+      <section class="card">
+        <h2>حاسبة النسبة الموزونة</h2>
+        <div class="field-group">
+          <label for="schoolGrade">نسبة المدرسة (%)</label>
+          <input id="schoolGrade" type="number" min="0" max="100" step="0.01" placeholder="مثال: 100" />
+        </div>
+        <div class="field-group">
+          <label for="qudratGrade">درجة القدرات</label>
+          <input id="qudratGrade" type="number" min="0" max="100" step="0.01" placeholder="مثال: 75" />
+        </div>
+        <div class="field-group">
+          <label for="tahsiliGrade">درجة التحصيلي</label>
+          <input id="tahsiliGrade" type="number" min="0" max="100" step="0.01" placeholder="مثال: 80" />
+        </div>
+        <div class="grid-2" style="gap: 10px;">
+          <div class="field-group">
+            <label for="wSchool">وزن المدرسة (%)</label>
+            <input id="wSchool" type="number" min="0" max="100" value="30" />
+          </div>
+          <div class="field-group">
+            <label for="wQudrat">وزن القدرات (%)</label>
+            <input id="wQudrat" type="number" min="0" max="100" value="30" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="wTahsili">وزن التحصيلي (%)</label>
+          <input id="wTahsili" type="number" min="0" max="100" value="40" />
+        </div>
+        <div class="btn-row">
+          <button type="button" onclick="calcWeighted()">احسب النسبة</button>
+          <button type="button" class="secondary" onclick="clearWeighted()">مسح</button>
+        </div>
+        <div id="weightedResult" class="result-box">النسبة الموزونة: —</div>
+      </section>
+
+      <!-- مؤقت بومودورو -->
+      <section class="card">
+        <h2>مؤقت بومودورو</h2>
+        <div class="field-group">
+          <label for="modeSelect">نوع الجلسة</label>
+          <select id="modeSelect" onchange="changeTimerMode()">
+            <option value="25">مذاكرة (25 دقيقة)</option>
+            <option value="5">راحة قصيرة (5 دقائق)</option>
+            <option value="15">راحة طويلة (15 دقيقة)</option>
+          </select>
+        </div>
+        <div id="timerDisplay" class="timer-display">25:00</div>
+        <div class="btn-row">
+          <button type="button" class="success" onclick="startTimer()">ابدأ</button>
+          <button type="button" class="secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+          <button type="button" class="danger" onclick="resetTimer()">إعادة ضبط</button>
+        </div>
+        <p id="timerStatus" class="muted" style="margin-top: 10px;">الحالة: جاهز للبدء</p>
+      </section>
+    </div>
+
+    <!-- إدارة المهام -->
+    <section class="card">
+      <h2>قائمة المهام الدراسية</h2>
+      <div class="btn-row" style="margin-top: 0;">
+        <input id="taskInput" type="text" placeholder="اكتب مهمة جديدة مثل: مراجعة قوانين النسبة..." style="flex: 1; min-width: 200px;" />
+        <button type="button" onclick="addTask()">إضافة مهمة</button>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <!-- بنك القوانين -->
+    <section class="card">
+      <h2>بنك القوانين السريعة</h2>
+      <div class="formulas-grid">
+        <div class="formula-box">
+          <div class="formula-title">المتوسط الحسابي</div>
+          <div>المجموع ÷ عدد القيم</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">النسبة المئوية</div>
+          <div>(الجزء ÷ الكل) × 100</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">السرعة والمسافة والزمن</div>
+          <div>المسافة = السرعة × الزمن</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">مساحة المثلث</div>
+          <div>½ × القاعدة × الارتفاع</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- جدول القدرات -->
+    <section class="card">
+      <h2>جدول متابعة القدرات والتحصيلي</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>القسم / المحور</th>
+              <th>الهدف</th>
+              <th>الحالة</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>القدرات — الكمي</td>
+              <td>إتقان الأساسيات والقوانين</td>
+              <td>قيد المراجعة</td>
+              <td>حل تجميعات يومية مع المؤقت</td>
+            </tr>
+            <tr>
+              <td>القدرات — اللفظي</td>
+              <td>رفع سرعة التناظر واستيعاب المقروء</td>
+              <td>قيد المراجعة</td>
+              <td>تدريب يومي على المفردات والأنماط</td>
+            </tr>
+            <tr>
+              <td>التحصيلي</td>
+              <td>تغطية المقررات الأساسية</td>
+              <td>مجدول</td>
+              <td>مراجعة منظمة حسب الخطة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calcWeighted() {
+      const s = parseFloat(document.getElementById("schoolGrade").value) || 0;
+      const q = parseFloat(document.getElementById("qudratGrade").value) || 0;
+      const t = parseFloat(document.getElementById("tahsiliGrade").value) || 0;
+
+      const ws = parseFloat(document.getElementById("wSchool").value) || 0;
+      const wq = parseFloat(document.getElementById("wQudrat").value) || 0;
+      const wt = parseFloat(document.getElementById("wTahsili").value) || 0;
+
+      const totalWeight = ws + wq + wt;
+      const box = document.getElementById("weightedResult");
+
+      if (totalWeight <= 0) {
+        box.textContent = "تأكد أن مجموع الأوزان أكبر من صفر";
+        return;
+      }
+
+      const weighted = ((s * ws) + (q * wq) + (t * wt)) / totalWeight;
+      box.textContent = "النسبة الموزونة: " + weighted.toFixed(2) + "%";
+    }
+
+    function clearWeighted() {
+      ["schoolGrade", "qudratGrade", "tahsiliGrade"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("weightedResult").textContent = "النسبة الموزونة: —";
+    }
+
+    let remainingSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function changeTimerMode() {
+      pauseTimer();
+      const mins = parseInt(document.getElementById("modeSelect").value, 10) || 25;
+      remainingSeconds = mins * 60;
+      renderTimer();
+      document.getElementById("timerStatus").textContent = "الحالة: تم تغيير المدة";
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      document.getElementById("timerStatus").textContent = "الحالة: الجلسة تعمل الآن";
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          pauseTimer();
+          document.getElementById("timerStatus").textContent = "الحالة: انتهى الوقت";
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timerStatus").textContent = "الحالة: متوقف مؤقتاً";
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      const mins = parseInt(document.getElementById("modeSelect").value, 10) || 25;
+      remainingSeconds = mins * 60;
+      renderTimer();
+      document.getElementById("timerStatus").textContent = "الحالة: تمت إعادة الضبط";
+    }
+
+    let tasks = [];
+    try {
+      tasks = JSON.parse(localStorage.getItem("studentHelperTasks_v1") || "[]");
+    } catch (e) {
+      tasks = [];
+    }
+
+    function saveTasks() {
+      try {
+        localStorage.setItem("studentHelperTasks_v1", JSON.stringify(tasks));
+      } catch (e) {}
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!task.done;
+        cb.onchange = () => {
+          tasks[index].done = cb.checked;
+          saveTasks();
+          renderTasks();
+        };
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+        if (task.done) span.className = "done";
+
+        left.appendChild(cb);
+        left.appendChild(span);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "حذف";
+        delBtn.onclick = () => {
+          tasks.splice(index, 1);
+          saveTasks();
+          renderTasks();
+        };
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.unshift({ text, done: false });
+      input.value = "";
+      saveTasks();
+      renderTasks();
+    }
+
+    renderTimer();
+    renderTasks();
+  </script>
+</body>
+</html>
